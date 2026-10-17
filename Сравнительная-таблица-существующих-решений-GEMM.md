@@ -1,0 +1,11 @@
+| Решение | Тип, API | GPU | Сильные стороны | Проблемы |
+| --- | --- | --- | --- | --- | --- |
+| Adept, текущее ядро | Vulkan | поддерживающие Vulkan | Работает на разных GPU, это целевая платформа | Производительность GEMM ещё не измерена |
+| [ggml-vulkan (llama.cpp)](https://github.com/ggml-org/llama.cpp/pull/10597) | Vulkan | поддерживающие Vulkan | Самая оптимизированная открытая реализация: тайлинг, векторные загрузки, split-K, три пути (скалярный, KHR coopmat, NV coopmat2), INT8 и квантованные форматы | Ядро не отделить от ggml: типы, деквантизация, генератор шейдеров. coopmat2 только у NVIDIA |
+| [cubek-matmul (CubeCL, Burn)](https://docs.rs/cubek-matmul/latest/) | через Rust DSL | NVIDIA, AMD, Intel, Apple | Переносимая библиотека общего назначения, автотюнинг, несколько алгоритмов (mma, multi-stage, specialization) | Rust-стек, свой рантайм; ядра нельзя взять как GLSL |
+| [ExecuTorch Vulkan](https://github.com/pytorch/executorch/pull/18726) | Vulkan | в основном мобильные и десктоп | Ориентирован на мобильные GPU, есть INT8, KHR coopmat и готовый стенд matmul\_benchmark | рантайм свой |
+| [ncnn](https://huggingface.co/camenduru/ncnn/blob/main/src/layer/vulkan/gemm_vulkan.h) - если рассматривать запуск на мобильных устройствах | Vulkan | в основном мобильные и десктоп | Сильная оптимизация под мобильные GPU, INT8, coopmat | Встроен в Layer API ncnn, отдельно GEMM не вызвать |
+| cuBLAS / [CUTLASS](https://github.com/NVIDIA/cutlass/blob/master/media/docs/profiler.md) | CUDA | NVIDIA | Потолок производительности на NVIDIA | Работает только на NVIDIA, cuBLAS не опенсурс |
+| [CLBlast](https://github.com/CNugteren/CLBlast) | OpenCL | Любые с OpenCL | Один код на всех вендорах, автотюнер, FP16; ядра можно запустить на Vulkan через [clspv](https://github.com/google/clspv) | OpenCL поддерживается не везде; tensor cores не использует |
+
+Также можно рассмотреть [vk_cooperative_matrix_perf](https://github.com/jeffbolznv/vk_cooperative_matrix_perf/tree/master/shaders) - я так понимаю это бенчмарк для сравнения производительности с расширением VK_KHR_cooperative_matrix.
