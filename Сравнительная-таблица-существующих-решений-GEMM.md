@@ -8,4 +8,6 @@
 | [CLBlast](https://github.com/CNugteren/CLBlast) | OpenCL | Любые с OpenCL | Один код на всех вендорах, автотюнер, FP16; ядра можно запустить на Vulkan через [clspv](https://github.com/google/clspv) | OpenCL поддерживается не везде + тяжелая зависимость; tensor cores не использует |
 | [cubek-matmul (CubeCL, Burn)](https://docs.rs/cubek-matmul/latest/) | Rust DSL | NVIDIA, AMD, Intel, Apple | библиотека общего назначения, автотюнинг, несколько алгоритмов | Rust-стек, свой рантайм; ядра нельзя взять как GLSL. Можно только посмотреть как сделано :) |
 
-Также можно рассмотреть [vk_cooperative_matrix_perf](https://github.com/jeffbolznv/vk_cooperative_matrix_perf/tree/master/shaders) - я так понимаю это бенчмарк для сравнения производительности с расширением VK_KHR_cooperative_matrix.
+Можно рассмотреть [vk_cooperative_matrix_perf](https://github.com/jeffbolznv/vk_cooperative_matrix_perf/tree/master/shaders) - я так понимаю это бенчмарк для сравнения производительности с расширением VK_KHR_cooperative_matrix.
+
+Также есть различные реализации под AMD или Intel карты / Triton-ядра, но я посчитал, что это экзотика и не рассматривал в сравнении.
