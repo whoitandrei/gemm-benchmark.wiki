@@ -1,6 +1,6 @@
 | Решение | Тип, API | GPU | Сильные стороны | Проблемы |
 | --- | --- | --- | --- | --- |
-| Adept, текущее ядро | Vulkan | поддерживающие Vulkan | Работает на разных GPU, это целевая платформа | Производительность GEMM ещё не измерена |
+| Adept, текущее ядро | Vulkan | поддерживающие Vulkan | Работает на разных GPU, это целевая платформа | хочется быстрее |
 | [ggml-vulkan (llama.cpp)](https://github.com/ggml-org/llama.cpp/pull/10597) | Vulkan | поддерживающие Vulkan | Самая оптимизированная открытая реализация: тайлинг, векторные загрузки, split-K, три пути (скалярный, KHR coopmat, NV coopmat2), INT8 и квантованные форматы | Ядро не отделить от ggml: типы, деквантизация, генератор шейдеров. coopmat2 только у NVIDIA |
 | [cubek-matmul (CubeCL, Burn)](https://docs.rs/cubek-matmul/latest/) | через Rust DSL | NVIDIA, AMD, Intel, Apple | Переносимая библиотека общего назначения, автотюнинг, несколько алгоритмов (mma, multi-stage, specialization) | Rust-стек, свой рантайм; ядра нельзя взять как GLSL |
 | [ExecuTorch Vulkan](https://github.com/pytorch/executorch/pull/18726) | Vulkan | в основном мобильные и десктоп | Ориентирован на мобильные GPU, есть INT8, KHR coopmat и готовый стенд matmul\_benchmark | рантайм свой |
